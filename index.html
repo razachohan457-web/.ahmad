@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Himat Raza</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Fredoka One', 'Comic Sans MS', 'Segoe UI', sans-serif;
+}
+
+body{
+  overflow:hidden;
+  background:#87ceeb;
+}
+
+/* ================= SUN SCREEN ================= */
+#sunScreen{
+  width:100vw;
+  height:100vh;
+  position:relative;
+}
+
+#sunScreen.rainy{
+  background:linear-gradient(#1b263b,#000814);
+}
+
+.sun{
+  width:180px;
+  height:180px;
+  background:radial-gradient(circle,#FFD700,#FF9800);
+  border-radius:50%;
+  box-shadow:0 0 80px rgba(255,200,0,.9);
+  position:absolute;
+  top:35%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  animation:pulse 2s infinite;
+  z-index:10;
+  font-weight:bold;
+}
+
+.sun.dim{
+  background:radial-gradient(circle,#aaa,#555);
+  box-shadow:0 0 20px rgba(200,200,200,.4);
+  color:white;
+}
+
+@keyframes pulse{
+  0%{transform:translate(-50%,-50%) scale(1);}
+  50%{transform:translate(-50%,-50%) scale(1.15);}
+  100%{transform:translate(-50%,-50%) scale(1);}
+}
+
+.mountains{
+  position:absolute;
+  bottom:0;
+  width:120%;
+  height:45%;
+  background:linear-gradient(#145a32,#0b3d2e);
+  clip-path:polygon(0 100%,15% 60%,30% 80%,50% 50%,70% 75%,85% 60%,100% 100%);
+}
+
+/* Clouds */
+.cloud{
+  position:absolute;
+  width:150px;
+  height:60px;
+  background:#ddd;
+  border-radius:50px;
+  animation:cloudMove linear infinite;
+}
+.cloud::after{
+  content:'';
+  position:absolute;
+  width:80px;
+  height:80px;
+  background:#ddd;
+  border-radius:50%;
+  top:-40px;
+  left:30px;
+}
+.cloud1{top:50px;left:-300px;animation-duration:7s;}
+.cloud2{top:110px;left:-400px;animation-duration:8s;}
+.cloud3{top:180px;left:-350px;animation-duration:6s;}
+
+@keyframes cloudMove{
+  from{transform:translateX(0);}
+  to{transform:translateX(220vw);}
+}
+
+.rain{
+  position:absolute;
+  width:2px;
+  height:25px;
+  background:rgba(255,255,255,.6);
+  animation:rainFall linear infinite;
+  display:none;
+}
+@keyframes rainFall{
+  from{transform:translateY(-20px);}
+  to{transform:translateY(100vh);}
+}
+
+/* ================= BIRTHDAY SCREEN ================= */
+#birthdayScreen{
+  display:none;
+  width:100vw;
+  height:100vh;
+  background:radial-gradient(circle,#1a1a40,#000);
+  position:relative;
+  overflow:hidden;
+}
+
+.boy{
+  position:absolute;
+  bottom:60px;
+  left:-200px;
+  width:220px;
+  height:300px;
+  border:6px solid;
+  border-image-slice:1;
+  border-width:6px;
+  border-image-source: linear-gradient(45deg,#FFD700,#FF69B4,#00FFFF);
+  border-radius:20px;
+  box-shadow:0 0 25px rgba(255,215,0,0.8);
+  animation:walkIn 5s ease forwards;
+}
+
+@keyframes walkIn{
+  to{left:50%;transform:translateX(-50%);}
+}
+
+.banner{
+  position:absolute;
+  top:60px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#ffeb3b;
+  padding:15px 30px;
+  border-radius:15px;
+  font-size:2rem;
+  color:#000;
+  font-weight:bold;
+  text-align:center;
+  box-shadow:0 0 25px #ff0;
+}
+
+.firework{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:gold;
+  border-radius:50%;
+  animation:explode 1.2s linear infinite;
+}
+@keyframes explode{
+  0%{transform:scale(0);opacity:1;}
+  100%{transform:scale(9);opacity:0;}
+}
+
+/* Audio Player Style (hidden) */
+#audioControl{
+  display:none;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width:768px){
+  .boy{
+    width:140px;
+    height:190px;
+    border-width:4px;
+  }
+
+  .banner{
+    font-size:1.5rem;
+    padding:10px 20px;
+  }
+
+  .sun{
+    width:120px;
+    height:120px;
+    font-size:0.9rem;
+  }
+}
+</style>
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- 🎵 AI GENERATED BIRTHDAY SONG -->
+<audio id="birthdayVoice" preload="auto" loop>
+  <source src="c:\Users\DELL\Desktop\ahmad sun\ahmmad.html" type="audio/mpeg">
+</audio>
+
+<div id="sunScreen">
+  <div class="sun" id="sun" onclick="startBirthday()">CLICK ME</div>
+  <div class="mountains"></div>
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="cloud cloud3"></div>
+</div>
+
+<div id="birthdayScreen">
+  <div class="banner">🎉 Happy Birthday 🎉<br>🎉 AHMAD  Raza 🎉</div>
+  <img class="boy" src="img/a1ca9261-4941-40f9-8ef9-93f2f1e8407b.jfif">
+</div>
+
+<script>
+const sunScreen=document.getElementById("sunScreen");
+const birthdayScreen=document.getElementById("birthdayScreen");
+const sun=document.getElementById("sun");
+const birthdayVoice=document.getElementById("birthdayVoice");
+
+/* Rain */
+for(let i=0;i<180;i++){
+  let r=document.createElement("div");
+  r.className="rain";
+  r.style.left=Math.random()*window.innerWidth+"px";
+  r.style.animationDuration=(Math.random()*0.4+0.3)+"s";
+  sunScreen.appendChild(r);
+}
+
+setTimeout(()=>{
+  sun.classList.add("dim");
+  sunScreen.classList.add("rainy");
+  document.querySelectorAll(".rain").forEach(r=>r.style.display="block");
+},700);
+
+/* Fireworks */
+function fireworks(){
+  for(let i=0;i<12;i++){
+    let f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*window.innerWidth+"px";
+    f.style.top=Math.random()*window.innerHeight*0.6+"px";
+    birthdayScreen.appendChild(f);
+    setTimeout(()=>f.remove(),1200);
+  }
+}
+
+function startBirthday(){
+  sunScreen.style.display="none";
+  birthdayScreen.style.display="block";
+  birthdayVoice.volume = 1;
+  birthdayVoice.play();
+  setInterval(fireworks,800);
+}
+</script>
+
+</body>
+</html>
